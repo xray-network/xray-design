@@ -3,6 +3,7 @@ import { resolve } from "node:path"
 import { defineConfig } from "@rspress/core"
 import { parseDocument, isMap, isPair, isScalar } from "yaml"
 
+import { rehypeArrows } from "./plugins/rehype-arrows"
 import { remarkOutlineHeadings } from "./plugins/remark-outline-headings"
 import { sidebar } from "./src/navigation"
 
@@ -59,7 +60,7 @@ export default defineConfig({
     ["link", { rel: "apple-touch-icon", href: "/design/xray-icon-180.png" }],
   ],
   route: { cleanUrls: true },
-  markdown: { remarkPlugins: [remarkOutlineHeadings] },
+  markdown: { remarkPlugins: [remarkOutlineHeadings], rehypePlugins: [rehypeArrows] },
   builderConfig: {
     source: {
       define: {
