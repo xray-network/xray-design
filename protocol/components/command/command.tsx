@@ -4,6 +4,17 @@ import { useEffect, useId, useRef, type ReactNode } from "react";
 import { bindCommand } from "./command.controller.js";
 import "./command.css";
 
+function NavigationKey({ down = false }: { down?: boolean }) {
+  return (
+    <kbd>
+      <svg width="0.8em" height="1em" viewBox="0 0 20 24" fill="none" stroke="currentColor"
+        strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path transform={down ? "rotate(180 10 12)" : undefined} d="M2.5 10.5 10 3l7.5 7.5M10 3v18" />
+      </svg>
+    </kbd>
+  );
+}
+
 export type CommandItem = {
   value: string;
   label: string;
@@ -103,7 +114,7 @@ export function Command({ groups, onSelect, onClose, placeholder = "Search comma
       </div>
       {!hideHints && (
         <div className="x-command-foot" aria-hidden="true">
-          <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+          <span><NavigationKey /><NavigationKey down /> Navigate</span>
           <span><kbd>Enter</kbd> Run</span>
           {onClose && <span><kbd>esc</kbd> Close</span>}
         </div>

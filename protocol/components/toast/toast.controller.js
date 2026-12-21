@@ -87,7 +87,17 @@ export function createToaster({ region, max = 3, position } = {}) {
     }
     const text = document.createElement("p");
     text.className = "x-toast-message";
-    text.textContent = message;
+    // Amount conversions keep their direction without depending on an installed arrow font.
+    for (const [i, part] of message.split("→").entries()) {
+      if (i) {
+        const arrow = document.createElement("span");
+        arrow.className = "x-toast-arrow";
+        arrow.setAttribute("role", "img");
+        arrow.setAttribute("aria-label", "to");
+        text.append(arrow);
+      }
+      text.append(part);
+    }
     el.append(text);
 
     if (action) {

@@ -33,8 +33,11 @@ export function bindScatterChart(figure, { format = compact } = {}) {
     }
     xs.ticks.forEach((tick, i) => svg("text", { class: "x-chart-tick", x: x(tick), y: area.bottom + 16, "text-anchor": i === 0 ? "start" : i === xs.ticks.length - 1 ? "end" : "middle" }, root).textContent = format(tick));
     // Both axes are named: without the names the picture says nothing.
-    svg("text", { class: "x-chart-tick x-scatter-chart-axis", x: area.right, y: height - 4, "text-anchor": "end" }, root).textContent = `${across.name} →`;
-    svg("text", { class: "x-chart-tick x-scatter-chart-axis", x: area.left, y: area.top, "dominant-baseline": "hanging" }, root).textContent = `↑ ${up.name}`;
+    const arrow = { fill: "none", stroke: "var(--x-fg-3)", "stroke-width": 1, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" };
+    svg("text", { class: "x-chart-tick x-scatter-chart-axis", x: area.right - 12, y: height - 4, "text-anchor": "end" }, root).textContent = across.name;
+    svg("path", { ...arrow, transform: `translate(${area.right - 9} ${height - 8})`, d: "M0 0h8M5-3l3 3-3 3" }, root);
+    svg("path", { ...arrow, transform: `translate(${area.left + 4} ${area.top + 1})`, d: "M0 8V0M-3 3l3-3 3 3" }, root);
+    svg("text", { class: "x-chart-tick x-scatter-chart-axis", x: area.left + 12, y: area.top, "dominant-baseline": "hanging" }, root).textContent = up.name;
     const dots = data.labels.map((_, i) => svg("circle", { class: "x-scatter-chart-dot", cx: x(across.values[i]).toFixed(1), cy: y(up.values[i]).toFixed(1), r: 4 }, root));
 
     let index = -1;

@@ -64,6 +64,15 @@
   .x-toast:not(:has(.x-icon-button)) { padding-right: var(--x-space-4); }
 
   .x-toast-message { margin: 0; min-width: 0; line-height: var(--x-leading-body); }
+  .x-toast-arrow {
+    display: inline-block;
+    flex: none;
+    width: 0.92em;
+    height: 1em;
+    vertical-align: -0.15em;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
   .x-toast-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--x-toast-dot, var(--x-fg-3)); }
   .x-toast[data-tone="success"] { --x-toast-dot: var(--x-success); }
   .x-toast[data-tone="danger"] { --x-toast-dot: var(--x-danger); }
