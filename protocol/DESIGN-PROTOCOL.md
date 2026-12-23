@@ -52,7 +52,7 @@ tokens:
     bg-soft: { light: "rgb(0 0 0 / 0.06)", dark: "rgb(255 255 255 / 0.06)" }  # hover wash
     bg-faint: { light: "rgb(0 0 0 / 0.03)", dark: "rgb(255 255 255 / 0.04)" }  # resting tabs
     scrim: { light: "rgb(0 0 0 / 0.35)", dark: "rgb(0 0 0 / 0.6)" }
-    scroll-shade: { light: "rgb(0 0 0 / 0.1)", dark: "rgb(0 0 0 / 0.6)" }  # edge of a row with hidden items
+    scroll-shade: { light: "#ffffff", dark: "#151414" }  # edge of a row with hidden items
     border: { light: "#e7e6e6", dark: "#312f2f" }
     border-hover: { light: "#d7d6d5", dark: "#424040" }
     fg-1: { light: "#1d1d1d", dark: "#faf9f9" }  # titles, values
@@ -252,7 +252,7 @@ for the tokens file. Raw hex, rgb or hsl values never appear in component CSS.
 | Canvas | `--x-bg` | White in light mode and XRAY Black in dark mode. |
 | Surfaces | `--x-bg-panel` → `--x-bg-chip` → `--x-bg-active` | Cards, menus, dialogs → chips, tracks → selected items. Each step is one level up. |
 | Washes | `--x-bg-soft`, `--x-bg-faint` | Hover on transparent controls; resting tabs. |
-| Shade | `--x-scroll-shade` | The edge of a row that scrolls sideways, on the side with hidden items. |
+| Shade | `--x-scroll-shade` | Fade to the surrounding surface at each edge with hidden items. |
 | Lines | `--x-border`, `--x-border-hover` | Every edge. Hover steps the hairline up. |
 | Text | `--x-fg-1` … `--x-fg-4` | Titles and values → body → labels and secondary → placeholders and legal. |
 | Action | `--x-accent` (+ `-hover`, `-press`, `-fg`, `-wash`) | Accent fills: primary buttons, the switch, checked boxes, the active chart series. Same blue in both themes. |
@@ -320,8 +320,8 @@ Inputs, chips and tags are never capsules.
 - Elevation is expressed by surface step and hairline, never by shadow.
 - Web overlays (menus, dialogs, toasts, messages) use the Popover API or `<dialog>`, so they sit in the top layer.
   Native targets use framework overlay/modal presentation with equivalent focus and dismissal behavior.
-- Modal dialogs dim the page with `--x-scrim`. Nothing else dims, except the shade at the edge of a row that scrolls
-  sideways (`--x-scroll-shade`), where items are hidden.
+- Modal dialogs dim the page with `--x-scrim`.
+- Horizontal rows fade into the canvas at edges with hidden items. On a panel, set `--x-scroll-shade` to the panel color.
 
 ## 7. Icons
 

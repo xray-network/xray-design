@@ -25,11 +25,11 @@ export function Demo({
   // Motion is on: the switch turns it off, the way reduced motion would.
   const [motion, setMotion] = useState(true)
   const [loading, setLoading] = useState(loadingSwitch === "on")
-  // Previews take the reader's theme from the Theming page. A tag in the bar says which theme is on show and links
-  // back to that page: "Theme" with the kit's blue dot by default, "Your theme" with the reader's primary once set.
   const [theme] = useUserTheme()
   const themed = !isDefault(theme)
-  const dot = themed ? parseHex(theme.primary) ?? KIT_PRIMARY : KIT_PRIMARY
+  // Show the site's primary action on the Button page until the reader chooses a theme.
+  const brandAccent = id === "button" && !themed
+  const dot = brandAccent ? "var(--xr-action)" : parseHex(theme.primary) ?? KIT_PRIMARY
 
   return (
     <div className="wiki-demo rp-not-doc" data-motion={motion ? undefined : "reduce"}>
@@ -44,7 +44,9 @@ export function Demo({
             </Link>
           </div>
         </div>
-        <div className="wiki-demo-stage">{typeof children === "function" ? children({ loading }) : children}</div>
+        <div className="wiki-demo-stage" data-brand-accent={brandAccent ? "" : undefined}>
+          {typeof children === "function" ? children({ loading }) : children}
+        </div>
         <PromptCard
           label={`Prompt for ${name}`}
           build={(preference) => componentPrompt({ id, name, kind }, preference)}

@@ -79,7 +79,7 @@ html:root {
   --xr-action: var(--xr-orange-500);     /* fills */
   --xr-action-hover: var(--xr-orange-450);
   --xr-action-pressed: var(--xr-orange-600);
-  --xr-on-action: var(--xr-white);
+  --xr-on-action: var(--xr-night-canvas);
   --xr-wash: rgb(249 96 31 / .07);       /* selected, current, tinted panels */
   --xr-wash-strong: rgb(249 96 31 / .12);
   --xr-link: var(--xr-orange-700);
@@ -112,7 +112,6 @@ html:root:is(.rp-dark, .dark) {
   --xr-fg-muted: #aeacac;
   --xr-fg-disabled: #797777;
 
-  --xr-on-action: var(--xr-night-canvas);
   --xr-wash: rgb(255 138 82 / .1);
   --xr-wash-strong: rgb(255 138 82 / .16);
   --xr-link: var(--xr-orange-400);
@@ -135,6 +134,7 @@ html:root:is(.rp-dark, .dark) {
    kit's own tokens. */
 :is(.wiki-sidebar-controls, .wiki-demo-bar, .wiki-prompt, .wiki-page-arrows, .wiki-catalog, .wiki-icons, .wiki-showcase-parts) {
   --x-bg: var(--xr-panel);
+  --x-scroll-shade: var(--xr-canvas);
   --x-bg-panel: var(--xr-surface);
   --x-bg-chip: var(--xr-chip);
   --x-bg-chip-hover: var(--xr-border-strong);

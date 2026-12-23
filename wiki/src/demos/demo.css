@@ -32,6 +32,13 @@
   min-height: 400px;
   padding: var(--x-space-8) var(--x-space-6);
 }
+/* Scope the site's orange action colors to the Button preview. */
+.wiki-demo-stage[data-brand-accent] {
+  --x-accent: var(--xr-action);
+  --x-accent-hover: var(--xr-action-hover);
+  --x-accent-press: var(--xr-action-pressed);
+  --x-accent-fg: var(--xr-on-action);
+}
 .wiki-demo-stage > .x-field,
 .wiki-demo-stage > .x-input,
 .wiki-demo-stage > [data-width="full"],

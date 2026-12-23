@@ -113,15 +113,18 @@ export function deriveTokens(theme: UserTheme): Token[] {
   let accent: Record<string, [string, string]>
   if (primary === KIT_PRIMARY) accent = KIT_ACCENT
   else {
-    const fg = contrast(white, primary) >= 4.5 ? white : g["950"]
+    const brandOrange = primary === "#F9601F"
+    const fg = contrast(white, primary) >= 4.5 ? white : brandOrange ? black : g["950"]
     // Ink: the accent drawn thin on the canvas. Light: at least 4.5:1 on white. Dark: at least 6:1 on the dark canvas.
     const inkLight = reach(primary, white, 4.5, -1)
     const inkDark = reach(primary, black, 6, 1)
     const chartLight = contrast(primary, white) >= 3 ? primary : reach(primary, white, 3, -1)
+    const hover = brandOrange ? "#FF7037" : shift(primary, 0.06)
+    const press = brandOrange ? "#E74E05" : shift(primary, -0.07)
     accent = {
       "--x-accent": [primary, primary],
-      "--x-accent-hover": [shift(primary, 0.06), shift(primary, 0.06)],
-      "--x-accent-press": [shift(primary, -0.07), shift(primary, -0.07)],
+      "--x-accent-hover": [hover, hover],
+      "--x-accent-press": [press, press],
       "--x-accent-fg": [fg, fg],
       "--x-accent-wash": [alpha(primary, 0.07), alpha(primary, 0.14)],
       "--x-accent-ink": [inkLight, inkDark],
@@ -164,8 +167,8 @@ export const fontPage = (font: string) => `https://fonts.google.com/specimen/${e
 /** The declarations the theme puts on a scope: every token as light-dark(), the font, and what follows them. */
 export function themeDeclarations(theme: UserTheme): string {
   const lines = deriveTokens(theme).map((token) => `${token.name}: ${token.light === token.dark ? token.light : `light-dark(${token.light}, ${token.dark})`};`)
-  // Declared on :root as var(--x-accent-ink), so they resolve there: restated here to follow the new ink.
-  lines.push("--x-link: var(--x-accent-ink);", "--x-focus: var(--x-accent-ink);")
+  // Rebind aliases in the preview so they follow its local canvas and accent.
+  lines.push("--x-link: var(--x-accent-ink);", "--x-focus: var(--x-accent-ink);", "--x-scroll-shade: var(--x-bg);")
   if (theme.font.trim()) lines.push(`--x-font-sans: ${fontStack(theme.font.trim())};`, "font-family: var(--x-font-sans);")
   return lines.join(" ")
 }

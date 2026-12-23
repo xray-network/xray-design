@@ -125,7 +125,7 @@ body[data-deep] .app-dock { margin-bottom: max(var(--x-space-3), env(safe-area-i
 /* ---- Desktop: a page of blocks and panels ---- */
 .app-page { display: grid; align-content: start; gap: var(--x-space-5); padding: var(--x-space-6) var(--x-space-5) var(--x-space-8); }
 .app-page > * { min-width: 0; }
-.app-panel { display: grid; gap: var(--x-space-3); min-width: 0; padding: var(--x-space-4); border: 1px solid var(--x-border); border-radius: var(--x-radius-2xl); background: var(--x-bg-panel); --x-chart-surface: var(--x-bg-panel); }
+.app-panel { display: grid; gap: var(--x-space-3); min-width: 0; padding: var(--x-space-4); border: 1px solid var(--x-border); border-radius: var(--x-radius-2xl); background: var(--x-bg-panel); --x-scroll-shade: var(--x-bg-panel); --x-chart-surface: var(--x-bg-panel); }
 .app-panel > .x-chart, .app-panel .x-order-book { --x-chart-surface: var(--x-bg-panel); margin: 0; }
 .app-panel[data-flush] { padding: 0; overflow: hidden; }
 .app-panel[data-flush] li:last-child > .x-inbox-row { border-bottom: 0; }

@@ -23,6 +23,7 @@
     border: 1px solid var(--x-border);
     border-radius: calc(var(--x-liquid-indicator-radius) + var(--x-liquid-indicator-pad));
     background: var(--x-bg-panel);
+    --x-scroll-shade: var(--x-bg-panel);
     /* Wider than its place, the track scrolls sideways; the pill's window keeps it inside the scrollable area. */
     overflow-x: auto;
     scrollbar-width: none;

@@ -305,7 +305,7 @@ html:root:is(.rp-dark, .dark) .rp-sidebar-item:is(:hover, .rp-sidebar-item--pend
   color: color-mix(in srgb, var(--xr-link) 60%, var(--xr-fg-muted));
 }
 
-html .rp-doc-layout__sidebar .rp-sidebar-item:not(.rp-sidebar-group):hover {
+html .rp-doc-layout__sidebar .rp-sidebar-item:hover {
   background: linear-gradient(var(--xr-hover), var(--xr-hover)) var(--wiki-hover-x) 0 / calc(100% - var(--wiki-hover-x)) 100% no-repeat;
 }
 
@@ -316,13 +316,16 @@ html .rp-doc-layout__sidebar .rp-sidebar-item--active {
 /* The Design home menu uses groups. Long catalog lists keep their sticky headings. */
 html .rp-doc-layout__sidebar .rp-sidebar-section-header,
 html .rp-doc-layout__sidebar .rp-sidebar-item.rp-sidebar-group[data-depth="0"] {
-  min-height: 0;
   margin-top: 16px;
-  padding-block: 8px 4px;
   justify-content: space-between;
   color: var(--rp-c-text-1);
   font: 400 14px/24px var(--xr-font-mono);
   text-transform: uppercase;
+}
+
+html .rp-doc-layout__sidebar .rp-sidebar-section-header {
+  min-height: 38px;
+  padding-block: 7px;
 }
 
 html .rp-sidebar-section-header__left {
@@ -330,12 +333,12 @@ html .rp-sidebar-section-header__left {
   font: inherit;
 }
 
-html .rp-sidebar-group .rp-sidebar-item__right {
-  opacity: 0;
+html .rp-sidebar-group[data-depth="0"] .rp-sidebar-item__right {
+  opacity: .5;
   transition: opacity .15s;
 }
 
-html .rp-sidebar-group:is(:hover, :focus-visible) .rp-sidebar-item__right {
+html .rp-sidebar-group[data-depth="0"]:is(:hover, :focus-visible) .rp-sidebar-item__right {
   opacity: 1;
 }
 
@@ -1389,12 +1392,12 @@ html .rp-doc .rp-codeblock__content--wrap-code code {
   overflow-wrap: anywhere;
 }
 
-/* Accent: fills (buttons, bands, the current search result behind white text) use the brand orange
-   in both themes; thin marks (links, focus, borders, icons) use the link orange, deeper on light, lighter on dark. */
+/* The active search result uses the same fill as the primary button. */
 html .rp-suggest-item--current .rp-suggest-item__link { background-color: var(--xr-action); }
 
-html:root:is(.rp-dark, .dark) .rp-suggest-item--current :is(
-  .rp-suggest-item__link, .rp-suggest-item__icon, .rp-suggest-item__statement,
+html:root .rp-suggest-item--current .rp-suggest-item__link,
+html:root .rp-suggest-item--current .rp-suggest-item__container :is(
+  .rp-suggest-item__icon, .rp-suggest-item__statement,
   .rp-suggest-item__mark, .rp-suggest-item__title
 ) {
   color: var(--xr-on-action);

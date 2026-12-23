@@ -6,7 +6,7 @@
   .x-top-bar { display: flex; flex: none; align-items: center; gap: var(--x-space-4); min-height: 56px; padding: 0 var(--x-space-5); border-bottom: 1px solid var(--x-border); container-type: inline-size; }
   .x-top-bar-brand { flex: none; color: var(--x-fg-1); font-size: var(--x-text-xl); font-weight: var(--x-weight-title); letter-spacing: var(--x-tracking-tight); text-decoration: none; }
   /* The tabs are a quiet LiquidIndicator: no track, only the pill. */
-  .x-top-bar > .x-top-bar-nav { --x-liquid-indicator-item-height: var(--x-size-sm); --x-liquid-indicator-item-pad: var(--x-space-3); --x-liquid-indicator-radius: var(--x-radius-md); margin-inline-end: auto; border: 0; background: none; }
+  .x-top-bar > .x-top-bar-nav { --x-liquid-indicator-item-height: var(--x-size-sm); --x-liquid-indicator-item-pad: var(--x-space-3); --x-liquid-indicator-radius: var(--x-radius-md); margin-inline-end: auto; border: 0; background: none; --x-scroll-shade: inherit; }
   .x-top-bar-nav .x-icon { width: var(--x-icon-md); height: var(--x-icon-md); }
   .x-top-bar-end { display: flex; flex: none; align-items: center; gap: var(--x-space-2); }
   /* Wider than the bar, the tabs scroll sideways between the brand and the end, labels and all (no scrollbar). */
