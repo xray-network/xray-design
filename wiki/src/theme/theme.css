@@ -1393,6 +1393,13 @@ html .rp-doc .rp-codeblock__content--wrap-code code {
    in both themes; thin marks (links, focus, borders, icons) use the link orange, deeper on light, lighter on dark. */
 html .rp-suggest-item--current .rp-suggest-item__link { background-color: var(--xr-action); }
 
+html:root:is(.rp-dark, .dark) .rp-suggest-item--current :is(
+  .rp-suggest-item__link, .rp-suggest-item__icon, .rp-suggest-item__statement,
+  .rp-suggest-item__mark, .rp-suggest-item__title
+) {
+  color: var(--xr-on-action);
+}
+
 /* Previous / next arrows on the right of the page title (PageArrows). The title keeps clear of them. */
 html .rp-doc-layout__doc-container {
   position: relative;
@@ -1524,8 +1531,8 @@ html .rp-sidebar-menu {
   padding-right: 5px;
 }
 
-/* Inner fades at the sidebar's top and bottom edges, in the sidebar's surface color (white in light theme, black in
-   dark): two pinned gradient layers over the scrolling items (shadows are off site-wide). Each shows only when there
+/* Inner fades at the sidebar's top and bottom edges, in the sidebar's surface color.
+   Two pinned gradient layers over the scrolling items (shadows are off site-wide). Each shows only when there
    is more to scroll that way: hidden by default, and the scroll timeline (active only while the list overflows)
    fades it in. So a short list that fits shows none, and browsers without scroll-driven animations show none.
    Under pinned titles (z-index 2). */
@@ -1648,6 +1655,13 @@ html .rp-nav__left {
 
 @media (max-width: 1140px) {
   html .wiki-version {
+    display: none;
+  }
+}
+
+/* The sidebar still lists all six sections when the topbar runs out of space. */
+@media (max-width: 960px) {
+  html .rp-nav-menu--right {
     display: none;
   }
 }
@@ -1821,4 +1835,20 @@ html .spectre-home .spectre-flow__result {
 /* iPhone Safari zooms the page into a field whose text is under 16px: the search field's text is 16px there. */
 @supports (-webkit-touch-callout: none) {
   html .rp-search-panel__input { font-size: 16px; }
+}
+
+/* Keep the page in one snapshot and reveal the new theme above the previous one in both directions. */
+html:root::view-transition-old(root),
+html:root::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html:root::view-transition-old(root) {
+  z-index: 1;
+}
+html:root::view-transition-new(root) {
+  z-index: 9999;
+}
+html.rp-appearance-transition .rspress-doc {
+  view-transition-name: none !important;
 }

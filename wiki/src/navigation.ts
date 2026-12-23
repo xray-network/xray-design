@@ -223,6 +223,15 @@ const byName = <T extends { text: string }>(items: readonly T[]) => [...items].s
 const back = { text: "Back to Home", link: "/" }
 const getStarted = { sectionHeaderText: "Get started" }
 
+export const uiKitLinks = [
+  { text: "Components", link: "/components/" },
+  { text: "Blocks", link: "/blocks/" },
+  { text: "Charts", link: "/charts/" },
+  { text: "Showcase", link: "/showcase/" },
+  { text: "Icons", link: "/icons" },
+  { text: "Motion", link: "/motion/" },
+]
+
 export function sidebar(): Sidebar {
   return {
     "/components/": [
@@ -280,14 +289,7 @@ export function sidebar(): Sidebar {
         text: "UI kit",
         collapsible: true,
         collapsed: true,
-        items: [
-          { text: "Components", link: "/components/" },
-          { text: "Blocks", link: "/blocks/" },
-          { text: "Charts", link: "/charts/" },
-          { text: "Showcase", link: "/showcase/" },
-          { text: "Icons", link: "/icons" },
-          { text: "Motion", link: "/motion/" },
-        ],
+        items: uiKitLinks,
       },
       {
         text: "Reference",

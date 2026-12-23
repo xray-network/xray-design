@@ -80,7 +80,7 @@ const alpha = (hex: string, a: number) => { const [r, g, b] = toRgb(hex).map((c)
 // ------------------------------------------------------------------------------------------------------- the grays
 
 /** The kit's grays: the faintest warm tint (oklch chroma 0.0015 at most), the default tone. */
-const KIT_GRAYS: Record<string, string> = { "50": "#FAFAFA", "100": "#F4F4F4", "200": "#E7E6E6", "300": "#D5D4D4", "400": "#A3A2A2", "500": "#767575", "600": "#585757", "700": "#414040", "800": "#292828", "900": "#232222", "950": "#0F0F0F" }
+const KIT_GRAYS: Record<string, string> = { "50": "#FAFAFA", "100": "#F4F4F4", "200": "#E7E6E6", "300": "#D4D4D4", "400": "#A3A3A3", "500": "#767575", "600": "#585757", "700": "#414040", "800": "#262626", "900": "#191919", "950": "#0F0F0F" }
 /** Warm and cold grays keep each kit step's lightness and take a hue: most chroma in the middle of the scale. */
 const TONES: Record<Exclude<Tone, "default">, { hue: number; chroma: number }> = { warm: { hue: 70, chroma: 0.014 }, cold: { hue: 255, chroma: 0.018 } }
 
@@ -143,15 +143,15 @@ export function deriveTokens(theme: UserTheme): Token[] {
     t("--x-chart-1", ...accent["--x-chart-1"], "the first chart series"),
     t("--x-bg", canvas, black, "the page canvas"),
     t("--x-bg-panel", g["50"], g["950"], "cards, menus, dialogs"),
-    t("--x-bg-chip", g["100"], g["800"], "chips, soft buttons, tracks"),
+    t("--x-bg-chip", g["100"], g["900"], "chips, soft buttons, tracks"),
     t("--x-bg-chip-hover", g["200"], g["700"], "a chip under the pointer"),
-    t("--x-bg-active", g["200"], g["800"], "a selected item"),
+    t("--x-bg-active", g["200"], g["900"], "a selected item"),
     t("--x-bg-active-hover", g["300"], g["700"], "a selected item under the pointer"),
-    t("--x-border", g["200"], g["900"], "hairlines"),
+    t("--x-border", g["200"], g["800"], "hairlines"),
     t("--x-border-hover", g["300"], g["700"], "a hairline under the pointer"),
     t("--x-fg-1", black, white, "titles, values"),
     t("--x-fg-2", g["700"], g["300"], "body text"),
-    t("--x-fg-3", g["500"], g["500"], "secondary text, labels"),
+    t("--x-fg-3", g["500"], g["400"], "secondary text, labels"),
     t("--x-fg-4", g["400"], g["600"], "placeholders"),
     t("--x-fg-frac", g["500"], g["400"], "numeral fractions"),
   ]

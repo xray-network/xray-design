@@ -23,13 +23,13 @@ tokens:
     gray-50: "#fafafa"
     gray-100: "#f4f4f4"
     gray-200: "#e7e6e6"
-    gray-300: "#d5d4d4"
-    gray-400: "#a3a2a2"
+    gray-300: "#d4d4d4"
+    gray-400: "#a3a3a3"
     gray-500: "#767575"
     gray-600: "#585757"
     gray-700: "#414040"
-    gray-800: "#292828"
-    gray-900: "#232222"
+    gray-800: "#262626"
+    gray-900: "#191919"
     gray-950: "#0f0f0f"
     green-500: "#15e4a3"
     green-800: "#07874d"
@@ -42,21 +42,21 @@ tokens:
   color:
     bg: { light: "#ffffff", dark: "#000000" }  # page canvas
     bg-panel: { light: "#fafafa", dark: "#0f0f0f" }  # cards, menus, dialogs
-    bg-chip: { light: "#f4f4f4", dark: "#292828" }  # chips, soft buttons, tracks
+    bg-chip: { light: "#f4f4f4", dark: "#191919" }  # chips, soft buttons, tracks
     bg-chip-hover: { light: "#e7e6e6", dark: "#414040" }
-    bg-active: { light: "#e7e6e6", dark: "#292828" }  # selected item
-    bg-active-hover: { light: "#d5d4d4", dark: "#414040" }
+    bg-active: { light: "#e7e6e6", dark: "#191919" }  # selected item
+    bg-active-hover: { light: "#d4d4d4", dark: "#414040" }
     bg-soft: { light: "rgb(0 0 0 / 0.06)", dark: "rgb(255 255 255 / 0.06)" }  # hover wash
     bg-faint: { light: "rgb(0 0 0 / 0.03)", dark: "rgb(255 255 255 / 0.04)" }  # resting tabs
     scrim: { light: "rgb(0 0 0 / 0.35)", dark: "rgb(0 0 0 / 0.6)" }
     scroll-shade: { light: "rgb(0 0 0 / 0.1)", dark: "rgb(0 0 0 / 0.6)" }  # edge of a row with hidden items
-    border: { light: "#e7e6e6", dark: "#232222" }
-    border-hover: { light: "#d5d4d4", dark: "#414040" }
+    border: { light: "#e7e6e6", dark: "#262626" }
+    border-hover: { light: "#d4d4d4", dark: "#414040" }
     fg-1: { light: "#000000", dark: "#ffffff" }  # titles, values
-    fg-2: { light: "#414040", dark: "#d5d4d4" }  # body
-    fg-3: "#767575"  # secondary, labels
-    fg-4: { light: "#a3a2a2", dark: "#585757" }  # placeholders, legal
-    fg-frac: { light: "#767575", dark: "#a3a2a2" }  # numeral fractions
+    fg-2: { light: "#414040", dark: "#d4d4d4" }  # body
+    fg-3: { light: "#767575", dark: "#a3a3a3" }  # secondary, labels
+    fg-4: { light: "#a3a3a3", dark: "#585757" }  # placeholders, legal
+    fg-frac: { light: "#767575", dark: "#a3a3a3" }  # numeral fractions
     accent: "#1940ed"
     accent-hover: "#3f5ff0"
     accent-press: "#0f2fbf"

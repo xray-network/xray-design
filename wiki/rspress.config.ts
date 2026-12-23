@@ -5,7 +5,7 @@ import { parseDocument, isMap, isPair, isScalar } from "yaml"
 
 import { rehypeArrows } from "./plugins/rehype-arrows"
 import { remarkOutlineHeadings } from "./plugins/remark-outline-headings"
-import { sidebar } from "./src/navigation"
+import { sidebar, uiKitLinks } from "./src/navigation"
 
 // The wiki is the protocol's playground: pages import components, the protocol and docs straight from
 // ../protocol, so `npm run dev` hot-reloads any change there (restart it after editing the protocol's header).
@@ -91,6 +91,7 @@ export default defineConfig({
     darkMode: "dark",
     enableAppearanceAnimation: false,
     socialLinks: [{ icon: "github", mode: "link", content: "https://github.com/xray-network/design" }],
+    nav: uiKitLinks,
     sidebar: sidebar(),
   }
 })

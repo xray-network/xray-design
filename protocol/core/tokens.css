@@ -47,13 +47,13 @@
     --x-gray-50: #fafafa;
     --x-gray-100: #f4f4f4;
     --x-gray-200: #e7e6e6;
-    --x-gray-300: #d5d4d4;
-    --x-gray-400: #a3a2a2;
+    --x-gray-300: #d4d4d4;
+    --x-gray-400: #a3a3a3;
     --x-gray-500: #767575;
     --x-gray-600: #585757;
     --x-gray-700: #414040;
-    --x-gray-800: #292828;
-    --x-gray-900: #232222;
+    --x-gray-800: #262626;
+    --x-gray-900: #191919;
     --x-gray-950: #0f0f0f;
 
     --x-green-500: #15e4a3;
@@ -163,9 +163,9 @@
     /* ---- 2. Semantic: surfaces ----------------------------------------- */
     --x-bg: light-dark(var(--x-white), var(--x-black));                 /* page canvas */
     --x-bg-panel: light-dark(var(--x-gray-50), var(--x-gray-950));      /* cards, menus, dialogs */
-    --x-bg-chip: light-dark(var(--x-gray-100), var(--x-gray-800));      /* chips, soft buttons, tracks */
+    --x-bg-chip: light-dark(var(--x-gray-100), var(--x-gray-900));      /* chips, soft buttons, tracks */
     --x-bg-chip-hover: light-dark(var(--x-gray-200), var(--x-gray-700));
-    --x-bg-active: light-dark(var(--x-gray-200), var(--x-gray-800));    /* selected item */
+    --x-bg-active: light-dark(var(--x-gray-200), var(--x-gray-900));    /* selected item */
     --x-bg-active-hover: light-dark(var(--x-gray-300), var(--x-gray-700));
     --x-bg-soft: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.06)); /* hover wash */
     --x-bg-faint: light-dark(rgb(0 0 0 / 0.03), rgb(255 255 255 / 0.04)); /* resting tabs */
@@ -173,13 +173,13 @@
     --x-scroll-shade: light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.6)); /* edge of a row with hidden items */
 
     /* ---- Semantic: lines ----------------------------------------------- */
-    --x-border: light-dark(var(--x-gray-200), var(--x-gray-900));
+    --x-border: light-dark(var(--x-gray-200), var(--x-gray-800));
     --x-border-hover: light-dark(var(--x-gray-300), var(--x-gray-700));
 
     /* ---- Semantic: text ------------------------------------------------ */
     --x-fg-1: light-dark(var(--x-black), var(--x-white));      /* titles, values: pure black on white, white on black */
     --x-fg-2: light-dark(var(--x-gray-700), var(--x-gray-300)); /* body */
-    --x-fg-3: var(--x-gray-500);                                /* secondary, labels */
+    --x-fg-3: light-dark(var(--x-gray-500), var(--x-gray-400));                                /* secondary, labels */
     --x-fg-4: light-dark(var(--x-gray-400), var(--x-gray-600)); /* placeholders, legal */
     --x-fg-frac: light-dark(var(--x-gray-500), var(--x-gray-400)); /* numeral fractions */
 
