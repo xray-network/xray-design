@@ -185,7 +185,7 @@ html .rp-doc-layout__doc:has(.wiki-apps) { overflow: visible; }
   scroll-padding-inline-end: 24px;
 }
 .wiki-app:last-child { scroll-snap-align: end; }
-/* No scrollbar: shades and dragging show the row moves. More specific than the wiki's thin-scrollbar rule. */
+/* No scrollbar: shades and dragging show the row moves. */
 html .wiki-apps .wiki-apps-strip { scrollbar-width: none; }
 html .wiki-apps .wiki-apps-strip::-webkit-scrollbar { display: none; }
 /* A mouse drags the row (Apps.tsx); snapping waits until the row has settled after a drag. */

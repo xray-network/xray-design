@@ -40,8 +40,8 @@ const kitCounts = { components: countDirs("components"), blocks: countDirs("bloc
 
 export default defineConfig({
   root: "src/pages",
-  outDir: "build/design",
-  base: "/design/",
+  outDir: "build/developers/xray-design",
+  base: "/developers/xray-design/",
   siteOrigin: "https://wiki.xraynetwork.io",
   icon: "/xray-x.svg",
   themeDir: "src/theme",
@@ -54,10 +54,10 @@ export default defineConfig({
   // The share image is the brand's card (1200 x 630); the home-screen icon is the orange X on black.
   head: [
     ["meta", { property: "og:type", content: "website" }],
-    ["meta", { property: "og:image", content: "https://wiki.xraynetwork.io/design/og.png" }],
+    ["meta", { property: "og:image", content: "https://wiki.xraynetwork.io/developers/xray-design/og.png" }],
     ["meta", { name: "twitter:card", content: "summary_large_image" }],
-    ["meta", { name: "twitter:image", content: "https://wiki.xraynetwork.io/design/og.png" }],
-    ["link", { rel: "apple-touch-icon", href: "/design/xray-icon-180.png" }],
+    ["meta", { name: "twitter:image", content: "https://wiki.xraynetwork.io/developers/xray-design/og.png" }],
+    ["link", { rel: "apple-touch-icon", href: "/developers/xray-design/xray-icon-180.png" }],
   ],
   route: { cleanUrls: true },
   markdown: { remarkPlugins: [remarkOutlineHeadings], rehypePlugins: [rehypeArrows] },
@@ -91,18 +91,13 @@ export default defineConfig({
     darkMode: "dark",
     enableAppearanceAnimation: false,
     socialLinks: [{ icon: "github", mode: "link", content: "https://github.com/xray-network/design" }],
-    nav: [{
-        text: "Back to Wiki",
+    nav: [
+      {
+        text: "Back to XRAY/Wiki",
         link: "https://wiki.xraynetwork.io/",
         icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg>',
-        position: "left"
+        position: "left",
       },
-      { text: "Components", link: "/components/" },
-      { text: "Blocks", link: "/blocks/" },
-      { text: "Charts", link: "/charts/" },
-      { text: "Showcase", link: "/showcase/" },
-      { text: "Icons", link: "/icons" },
-      { text: "Motion", link: "/motion/" },
     ],
     sidebar: sidebar(),
   }

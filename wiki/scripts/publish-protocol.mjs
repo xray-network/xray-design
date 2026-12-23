@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Publishes the latest design protocol as raw Markdown at /design/DESIGN-PROTOCOL.md, before every dev and build
+// Publishes the latest design protocol as raw Markdown at /developers/xray-design/DESIGN-PROTOCOL.md, before every dev and build
 // run (the same model as SPECTRE: only the latest version is published; earlier versions are not kept).
 // The output file is generated (git-ignored).
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs"
@@ -20,7 +20,7 @@ rmSync(join(PUBLIC, "protocol"), { recursive: true, force: true })
 mkdirSync(PUBLIC, { recursive: true })
 copyFileSync(SOURCE, join(PUBLIC, "DESIGN-PROTOCOL.md"))
 
-// The kit's web files (CSS and controllers) at /design/kit/, in the kit's own layout, so the showcase apps under
+// The kit's web files (CSS and controllers) at /developers/xray-design/kit/, in the kit's own layout, so the showcase apps under
 // public/apps/ load them the way any plain HTML site would. Generated (git-ignored), like the protocol above.
 const KIT = resolve(WIKI, "../protocol")
 rmSync(join(PUBLIC, "kit"), { recursive: true, force: true })

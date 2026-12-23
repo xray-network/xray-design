@@ -10,11 +10,11 @@
   },
   "routes": [
     {
-      "pattern": "wiki.xraynetwork.io/design",
+      "pattern": "wiki.xraynetwork.io/developers/xray-design",
       "zone_name": "xraynetwork.io"
     },
     {
-      "pattern": "wiki.xraynetwork.io/design/*",
+      "pattern": "wiki.xraynetwork.io/developers/xray-design/*",
       "zone_name": "xraynetwork.io"
     }
   ]

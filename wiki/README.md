@@ -1,6 +1,6 @@
 # XRAY/Design wiki
 
-Public URL: https://wiki.xraynetwork.io/design/
+Public URL: https://wiki.xraynetwork.io/developers/xray-design/
 
 The kit's documentation and live playground, and the home of the kit's tooling. It is an Rspress app
 that imports everything from `../protocol`: components (interactive React previews), `DESIGN-PROTOCOL.md` and each
@@ -10,7 +10,7 @@ Run commands from this directory, independently of the product workspace:
 
 ```sh
 npm install --workspaces=false
-npm run dev --workspaces=false        # http://localhost:10009/design/
+npm run dev --workspaces=false        # http://localhost:10009/developers/xray-design/
 npm run check:protocol --workspaces=false  # validate ../protocol and HTML <-> React parity
 npm run typecheck --workspaces=false  # the wiki and every kit component
 npm run build --workspaces=false      # runs check:protocol first
@@ -22,7 +22,7 @@ npm run deploy --workspaces=false
   `../protocol/DESIGN-PROTOCOL.md`, and the Tokens page data from its YAML header (restart `npm run dev` after
   editing either). The wiki header shows `package.json`'s version; `check:protocol` keeps the two equal.
 - `scripts/publish-protocol.mjs` (run before `dev` and `build`) publishes the latest protocol as raw Markdown at
-  `/design/DESIGN-PROTOCOL.md`. Earlier versions are not kept, as for SPECTRE.
+  `/developers/xray-design/DESIGN-PROTOCOL.md`. Earlier versions are not kept, as for SPECTRE.
 - Every demo has one visual preview and a "Generate for" selector with a copyable usage prompt.
   Framework choices are saved locally and shared across pages. Auto lets the coding agent detect the target.
   The selector changes the prompt; native GUI previews are not rendered in the browser.
@@ -33,6 +33,6 @@ npm run deploy --workspaces=false
 - `scripts/check-protocol.mjs` is the only kit check. `scripts/parity.tsx` holds the React examples it
   compares with each component's HTML reference.
 
-Development and preview use port 10009. The `wiki-xray-design-docs` Worker serves `build/design`
-through its exact path and wildcard route. Rspress builds with base `/design/`; Wrangler uploads
+Development and preview use port 10009. The `wiki-xray-design-docs` Worker serves `build/developers/xray-design`
+through its exact path and wildcard route. Rspress builds with base `/developers/xray-design/`; Wrangler uploads
 `build/` so requests keep that prefix. The build does not deploy.

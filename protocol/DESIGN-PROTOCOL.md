@@ -4,8 +4,8 @@
 # core/tokens.css implements exactly these values (the protocol check compares them). The protocol's id and
 # version are the Protocol-ID and Protocol-Version lines under the title.
 name: XRAY/Design
-url: https://wiki.xraynetwork.io/design/DESIGN-PROTOCOL.md
-reference: https://wiki.xraynetwork.io/design/
+url: https://wiki.xraynetwork.io/developers/xray-design/DESIGN-PROTOCOL.md
+reference: https://wiki.xraynetwork.io/developers/xray-design/
 tagline: Content-first. A quiet canvas, one electric blue, and data as the only other color.
 themes: [light, dark]  # no attribute follows the OS; data-theme="light|dark" forces one
 css_prefix: --x-       # token "bg-panel" is the CSS custom property --x-bg-panel
@@ -204,7 +204,7 @@ framework's controls, theme, state and accessibility mechanisms; they do not req
   This does not waive the shared visual and behavioral contracts.
 
 The skill's `references/native-gui.md` gives the native workflow; the wiki's
-[Native GUI overview](https://wiki.xraynetwork.io/design/native-gui) explains what the agent handles automatically.
+[Native GUI overview](https://wiki.xraynetwork.io/developers/xray-design/native-gui) explains what the agent handles automatically.
 Read each component or block's contract before implementing it on any platform.
 
 ## Installation
@@ -223,8 +223,8 @@ this file as `.agents/design/DESIGN-PROTOCOL.md` instead, and add to `AGENTS.md`
 instructions): "Read `.agents/design/DESIGN-PROTOCOL.md` before creating or changing interfaces."
 
 **Upgrade.** When asked to upgrade, follow the Upgrade section of `.agents/design/SKILL.md`. With the protocol only,
-replace the file with the latest copy from https://wiki.xraynetwork.io/design/DESIGN-PROTOCOL.md. Either way, report
-what changed from the Releases page (https://wiki.xraynetwork.io/design/releases).
+replace the file with the latest copy from https://wiki.xraynetwork.io/developers/xray-design/DESIGN-PROTOCOL.md. Either way, report
+what changed from the Releases page (https://wiki.xraynetwork.io/developers/xray-design/releases).
 
 ## 1. Character
 

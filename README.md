@@ -16,14 +16,14 @@ web components into a project, or uses the native GUI guidance to implement the 
   and other GUI frameworks. Native implementations use platform themes, state and accessibility;
   the shipped component sources and parity checks cover HTML/React, not native SDKs.
 
-Docs and live playground: https://wiki.xraynetwork.io/design/
+Docs and live playground: https://wiki.xraynetwork.io/developers/xray-design/
 
 ## Install into a project
 
 The `protocol/` folder is installed exactly as it is in this repository: no build, no package. Give
 your agent this prompt:
 
-> Read https://wiki.xraynetwork.io/design/DESIGN-PROTOCOL.md completely and install XRAY/Design in this repository.
+> Read https://wiki.xraynetwork.io/developers/xray-design/DESIGN-PROTOCOL.md completely and install XRAY/Design in this repository.
 
 The protocol's Installation section tells the agent the rest: clone this repository, copy `protocol/` to
 `.agents/design/`, and run the Setup section of `SKILL.md`. It installs the latest protocol and kit from `main`. The wiki's Installation page has the same prompt, plus upgrade steps
@@ -137,7 +137,7 @@ installs immediately. Keep `main` shippable.
    or a token differs from `core/tokens.css`.
 3. Commit to `main` and tag the commit `v<version>`. The tag lets people pin that exact version.
 4. Deploy the wiki: `npm run deploy` in `wiki/`. It publishes the latest protocol at
-   `/design/DESIGN-PROTOCOL.md`; earlier versions are not kept (the git tags have them).
+   `/developers/xray-design/DESIGN-PROTOCOL.md`; earlier versions are not kept (the git tags have them).
 
 ## License
 

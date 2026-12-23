@@ -219,33 +219,36 @@ export const appTitle = (name: string) => `${name} App`
 
 const byName = <T extends { text: string }>(items: readonly T[]) => [...items].sort((a, b) => a.text.localeCompare(b.text))
 
-/** First item of each section menu: back to the home page and the main menu. The arrow is drawn in theme.css. */
+// Keep the return link in the page order. The sidebar renders it above the filter.
 const back = { text: "Back to Home", link: "/" }
+const getStarted = { sectionHeaderText: "Get started" }
 
-/** One menu per section: Rspress shows the menu whose path prefix matches the page best. A section's menu starts
-    with its top links (back, the overview); the theme's Sidebar puts a filter under them, over the list. */
 export function sidebar(): Sidebar {
   return {
     "/components/": [
       back,
+      getStarted,
       { text: "All components", link: "/components/" },
       { sectionHeaderText: "Components" },
       ...byName(components).map(({ id, text }) => ({ text: linkText(text), link: `/components/${id}` })),
     ],
     "/blocks/": [
       back,
+      getStarted,
       { text: "All blocks", link: "/blocks/" },
       { sectionHeaderText: "Blocks" },
       ...byName(blocks).map(({ id, text }) => ({ text: linkText(text), link: `/blocks/${id}` })),
     ],
     "/charts/": [
       back,
+      getStarted,
       { text: "All charts", link: "/charts/" },
       { sectionHeaderText: "Charts" },
       ...byName(charts).map(({ id, text }) => ({ text: linkText(text), link: `/charts/${id}` })),
     ],
     "/motion/": [
       back,
+      getStarted,
       { text: "Overview", link: "/motion/" },
       { text: "Foundations", link: "/motion/foundations" },
       ...motionGroups.flatMap((group) => [
@@ -255,6 +258,7 @@ export function sidebar(): Sidebar {
     ],
     "/showcase/": [
       back,
+      getStarted,
       { text: "All apps", link: "/showcase/" },
       { sectionHeaderText: "Mobile first" },
       ...apps.filter((app) => app.form === "mobile").map(({ id, text }) => ({ text: appTitle(text), link: `/showcase/${id}` })),
@@ -262,25 +266,43 @@ export function sidebar(): Sidebar {
       ...apps.filter((app) => app.form === "desktop").map(({ id, text }) => ({ text: appTitle(text), link: `/showcase/${id}` })),
     ],
     "/": [
-      { sectionHeaderText: "Get started" },
-      { text: "Overview", link: "/" },
-      { text: "Installation", link: "/installation" },
-      { text: "Core concepts", link: "/concepts" },
-      { sectionHeaderText: "UI kit" },
-      { text: "Components", link: "/components/" },
-      { text: "Blocks", link: "/blocks/" },
-      { text: "Charts", link: "/charts/" },
-      { text: "Showcase", link: "/showcase/" },
-      { text: "Icons", link: "/icons" },
-      { text: "Motion", link: "/motion/" },
-      { sectionHeaderText: "Reference" },
-      { text: "Design protocol", link: "/protocol" },
-      { text: "Tokens", link: "/tokens" },
-      { text: "Theming", link: "/theming" },
-      { text: "Tailwind", link: "/tailwind" },
-      { text: "Native GUI", link: "/native-gui" },
-      { text: "Releases", link: "/releases" },
-      { text: "License", link: "/license" },
+      {
+        text: "Get started",
+        collapsible: true,
+        collapsed: false,
+        items: [
+          { text: "Overview", link: "/" },
+          { text: "Installation", link: "/installation" },
+          { text: "Core concepts", link: "/concepts" },
+        ],
+      },
+      {
+        text: "UI kit",
+        collapsible: true,
+        collapsed: true,
+        items: [
+          { text: "Components", link: "/components/" },
+          { text: "Blocks", link: "/blocks/" },
+          { text: "Charts", link: "/charts/" },
+          { text: "Showcase", link: "/showcase/" },
+          { text: "Icons", link: "/icons" },
+          { text: "Motion", link: "/motion/" },
+        ],
+      },
+      {
+        text: "Reference",
+        collapsible: true,
+        collapsed: true,
+        items: [
+          { text: "Design protocol", link: "/protocol" },
+          { text: "Tokens", link: "/tokens" },
+          { text: "Theming", link: "/theming" },
+          { text: "Tailwind", link: "/tailwind" },
+          { text: "Native GUI", link: "/native-gui" },
+          { text: "Releases", link: "/releases" },
+          { text: "License", link: "/license" },
+        ],
+      },
     ],
   }
 }

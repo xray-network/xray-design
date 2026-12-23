@@ -16,7 +16,7 @@ const NAMES: Record<string, { text: string; href: string }> = Object.fromEntries
 
 /** Where a screen is published: a static HTML page of the wiki, built on the kit's own CSS and controllers. */
 /** An app is one page; the hash names the screen in view. */
-export const appScreenPath = (app: string, file: string) => `/design/apps/${app}/index.html#${file}`
+export const appScreenPath = (app: string, file: string) => `/developers/xray-design/apps/${app}/index.html#${file}`
 export const appScreenUrl = (app: string, file: string) => `https://wiki.xraynetwork.io${appScreenPath(app, file)}`
 
 function CopyPrompt({ prompt }: { prompt: string }) {

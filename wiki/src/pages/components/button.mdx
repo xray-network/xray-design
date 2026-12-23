@@ -10,3 +10,37 @@ import { ButtonDemo } from "../../demos/demos"
 <ButtonDemo />
 
 <Doc components={{ h1: () => null }} />
+
+## Build a copy button
+
+Copy the Button component and its CSS into a local `button` folder, then load the design tokens in your app. This React example uses the ghost variant for a secondary action and reports the result to screen readers.
+
+```jsx title="React JSX" wrapCode
+import { useState } from "react"
+import { Button } from "./button/button"
+
+export function CopyAddress({ address }) {
+  const [message, setMessage] = useState("")
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(address)
+      setMessage("Address copied")
+    } catch {
+      setMessage("Select the address and copy it manually")
+    }
+  }
+
+  return (
+    <div>
+      <code>{address}</code>
+      <Button variant="ghost" size="sm" onClick={copy}>
+        Copy address
+      </Button>
+      <span role="status">{message}</span>
+    </div>
+  )
+}
+```
+
+Pass a public address as the `address` prop. Test the button on localhost or HTTPS, where browsers allow clipboard access.
