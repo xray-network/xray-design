@@ -1646,10 +1646,6 @@ html .rp-nav__left {
   flex: none;
 }
 
-html .rp-nav-menu--left .rp-nav-menu__item__container {
-  white-space: nowrap;
-}
-
 @media (max-width: 1140px) {
   html .wiki-version {
     display: none;

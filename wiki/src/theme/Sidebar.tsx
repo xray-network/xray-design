@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { useLocation, useSidebarDynamic } from "@rspress/core/runtime"
 import { Link, SidebarList } from "@rspress/core/theme-original"
 import { Icon } from "@protocol/components/icon/icon"
-import { arrowLeft, magnifyingGlass, xMark } from "@protocol/components/icon/icons.js"
+import { arrowLeft, magnifyingGlass, squares2x2, xMark } from "@protocol/components/icon/icons.js"
 import "@protocol/components/input/input.css"
 
 type Menu = ReturnType<typeof useSidebarDynamic>[0]
@@ -73,12 +73,15 @@ export function Sidebar() {
   return (
     <>
       <div className="wiki-sidebar-controls">
-        {back && (
-          <Link href={back.link} className="x-input wiki-sidebar-back" data-size="sm">
-            <Icon icon={arrowLeft} size="sm" />
-            {back.text}
-          </Link>
-        )}
+        <Link
+          href={back?.link ?? "https://wiki.xraynetwork.io/"}
+          target={back ? undefined : "_self"}
+          className="x-input wiki-sidebar-back"
+          data-size="sm"
+        >
+          <Icon icon={back ? arrowLeft : squares2x2} size="sm" />
+          {back?.text ?? "Go to XRAY/Wiki"}
+        </Link>
         <div className="x-input wiki-sidebar-filter" data-size="sm" role="search" aria-label="Wiki menu">
           <Icon icon={magnifyingGlass} size="sm" />
           <input
