@@ -80,7 +80,7 @@ const alpha = (hex: string, a: number) => { const [r, g, b] = toRgb(hex).map((c)
 // ------------------------------------------------------------------------------------------------------- the grays
 
 /** The kit's grays: the faintest warm tint (oklch chroma 0.0015 at most), the default tone. */
-const KIT_GRAYS: Record<string, string> = { "50": "#FAFAFA", "100": "#F4F4F4", "200": "#E7E6E6", "300": "#D4D4D4", "400": "#A3A3A3", "500": "#767575", "600": "#585757", "700": "#414040", "800": "#262626", "900": "#191919", "950": "#0F0F0F" }
+const KIT_GRAYS: Record<string, string> = { "50": "#F9F9F9", "100": "#F3F2F2", "200": "#E7E6E6", "300": "#D7D6D5", "400": "#AEACAC", "500": "#727170", "600": "#585757", "700": "#424040", "800": "#312F2F", "900": "#1B1919", "950": "#141212" }
 /** Warm and cold grays keep each kit step's lightness and take a hue: most chroma in the middle of the scale. */
 const TONES: Record<Exclude<Tone, "default">, { hue: number; chroma: number }> = { warm: { hue: 70, chroma: 0.014 }, cold: { hue: 255, chroma: 0.018 } }
 
@@ -106,15 +106,15 @@ const KIT_ACCENT: Record<string, [string, string]> = {
 export function deriveTokens(theme: UserTheme): Token[] {
   const primary = parseHex(theme.primary) ?? KIT_PRIMARY
   const g = grays(theme.tone)
-  const white = "#FFFFFF", black = "#000000"
-  // The canvas: white and black, the light one faintly tinted with a warm or cold tone.
+  const white = "#FFFFFF", black = "#151414"
+  // Only the light canvas takes a warm or cool tint.
   const canvas = theme.tone === "default" ? white : fromOklch([0.995, theme.tone === "warm" ? 0.004 : 0.005, TONES[theme.tone].hue])
 
   let accent: Record<string, [string, string]>
   if (primary === KIT_PRIMARY) accent = KIT_ACCENT
   else {
     const fg = contrast(white, primary) >= 4.5 ? white : g["950"]
-    // Ink: the accent drawn thin on the canvas. Light: at least 4.5:1 on white. Dark: at least 6:1 on black.
+    // Ink: the accent drawn thin on the canvas. Light: at least 4.5:1 on white. Dark: at least 6:1 on the dark canvas.
     const inkLight = reach(primary, white, 4.5, -1)
     const inkDark = reach(primary, black, 6, 1)
     const chartLight = contrast(primary, white) >= 3 ? primary : reach(primary, white, 3, -1)
@@ -149,8 +149,8 @@ export function deriveTokens(theme: UserTheme): Token[] {
     t("--x-bg-active-hover", g["300"], g["700"], "a selected item under the pointer"),
     t("--x-border", g["200"], g["800"], "hairlines"),
     t("--x-border-hover", g["300"], g["700"], "a hairline under the pointer"),
-    t("--x-fg-1", black, white, "titles, values"),
-    t("--x-fg-2", g["700"], g["300"], "body text"),
+    t("--x-fg-1", "#1D1D1D", "#FAF9F9", "titles, values"),
+    t("--x-fg-2", "#1D1D1D", "#CECCCC", "body text"),
     t("--x-fg-3", g["500"], g["400"], "secondary text, labels"),
     t("--x-fg-4", g["400"], g["600"], "placeholders"),
     t("--x-fg-frac", g["500"], g["400"], "numeral fractions"),

@@ -13,24 +13,27 @@ tokens:
   # Primitives: the raw palette. Components never use these directly.
   palette:
     white: "#ffffff"
-    black: "#000000"
+    black: "#151414"
+    ink: "#1d1d1d"
+    dark-heading: "#faf9f9"
+    dark-body: "#cecccc"
     blue-50: "#c3cdfa"
     blue-200: "#8b9ef6"
     blue-300: "#657ff3"
     blue-400: "#3f5ff0"
     blue-500: "#1940ed"
     blue-600: "#0f2fbf"
-    gray-50: "#fafafa"
-    gray-100: "#f4f4f4"
+    gray-50: "#f9f9f9"
+    gray-100: "#f3f2f2"
     gray-200: "#e7e6e6"
-    gray-300: "#d4d4d4"
-    gray-400: "#a3a3a3"
-    gray-500: "#767575"
+    gray-300: "#d7d6d5"
+    gray-400: "#aeacac"
+    gray-500: "#727170"
     gray-600: "#585757"
-    gray-700: "#414040"
-    gray-800: "#262626"
-    gray-900: "#191919"
-    gray-950: "#0f0f0f"
+    gray-700: "#424040"
+    gray-800: "#312f2f"
+    gray-900: "#1b1919"
+    gray-950: "#141212"
     green-500: "#15e4a3"
     green-800: "#07874d"
     red-200: "#ffa2a2"
@@ -40,23 +43,23 @@ tokens:
     orange-500: "#ff6900"
   # Semantic colors. { light, dark } when the themes differ.
   color:
-    bg: { light: "#ffffff", dark: "#000000" }  # page canvas
-    bg-panel: { light: "#fafafa", dark: "#0f0f0f" }  # cards, menus, dialogs
-    bg-chip: { light: "#f4f4f4", dark: "#191919" }  # chips, soft buttons, tracks
-    bg-chip-hover: { light: "#e7e6e6", dark: "#414040" }
-    bg-active: { light: "#e7e6e6", dark: "#191919" }  # selected item
-    bg-active-hover: { light: "#d4d4d4", dark: "#414040" }
+    bg: { light: "#ffffff", dark: "#151414" }  # page canvas
+    bg-panel: { light: "#f9f9f9", dark: "#141212" }  # cards, menus, dialogs
+    bg-chip: { light: "#f3f2f2", dark: "#1b1919" }  # chips, soft buttons, tracks
+    bg-chip-hover: { light: "#e7e6e6", dark: "#424040" }
+    bg-active: { light: "#e7e6e6", dark: "#1b1919" }  # selected item
+    bg-active-hover: { light: "#d7d6d5", dark: "#424040" }
     bg-soft: { light: "rgb(0 0 0 / 0.06)", dark: "rgb(255 255 255 / 0.06)" }  # hover wash
     bg-faint: { light: "rgb(0 0 0 / 0.03)", dark: "rgb(255 255 255 / 0.04)" }  # resting tabs
     scrim: { light: "rgb(0 0 0 / 0.35)", dark: "rgb(0 0 0 / 0.6)" }
     scroll-shade: { light: "rgb(0 0 0 / 0.1)", dark: "rgb(0 0 0 / 0.6)" }  # edge of a row with hidden items
-    border: { light: "#e7e6e6", dark: "#262626" }
-    border-hover: { light: "#d4d4d4", dark: "#414040" }
-    fg-1: { light: "#000000", dark: "#ffffff" }  # titles, values
-    fg-2: { light: "#414040", dark: "#d4d4d4" }  # body
-    fg-3: { light: "#767575", dark: "#a3a3a3" }  # secondary, labels
-    fg-4: { light: "#a3a3a3", dark: "#585757" }  # placeholders, legal
-    fg-frac: { light: "#767575", dark: "#a3a3a3" }  # numeral fractions
+    border: { light: "#e7e6e6", dark: "#312f2f" }
+    border-hover: { light: "#d7d6d5", dark: "#424040" }
+    fg-1: { light: "#1d1d1d", dark: "#faf9f9" }  # titles, values
+    fg-2: { light: "#1d1d1d", dark: "#cecccc" }  # body
+    fg-3: { light: "#727170", dark: "#aeacac" }  # secondary, labels
+    fg-4: { light: "#aeacac", dark: "#585757" }  # placeholders, legal
+    fg-frac: { light: "#727170", dark: "#aeacac" }  # numeral fractions
     accent: "#1940ed"
     accent-hover: "#3f5ff0"
     accent-press: "#0f2fbf"
@@ -77,7 +80,7 @@ tokens:
     danger: "#fa2c37"
     danger-fg: { light: "#c10008", dark: "#ffa2a2" }
     danger-hover: "color-mix(in oklab, #fa2c37, #ffffff 14%)"
-    danger-press: "color-mix(in oklab, #fa2c37, #000000 16%)"
+    danger-press: "color-mix(in oklab, #fa2c37, #151414 16%)"
     danger-on: "#ffffff"  # text on a danger fill
     warning: "#f0b000"
     info-fg: { light: "#1940ed", dark: "#8b9ef6" }
@@ -246,7 +249,7 @@ for the tokens file. Raw hex, rgb or hsl values never appear in component CSS.
 
 | Role | Tokens | Use |
 |---|---|---|
-| Canvas | `--x-bg` | Page. Exact white in light, exact black in dark. |
+| Canvas | `--x-bg` | White in light mode and XRAY Black in dark mode. |
 | Surfaces | `--x-bg-panel` → `--x-bg-chip` → `--x-bg-active` | Cards, menus, dialogs → chips, tracks → selected items. Each step is one level up. |
 | Washes | `--x-bg-soft`, `--x-bg-faint` | Hover on transparent controls; resting tabs. |
 | Shade | `--x-scroll-shade` | The edge of a row that scrolls sideways, on the side with hidden items. |

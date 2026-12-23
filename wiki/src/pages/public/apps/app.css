@@ -4,6 +4,7 @@
    Everything inside is kit components, blocks, charts and motion; these rules are layout only. */
 
 html, body { height: 100%; }
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
 body { margin: 0; height: 100dvh; overflow: hidden; -webkit-tap-highlight-color: transparent; }
 
 /* The app is as wide as its form asks and no wider, so it also looks right opened on its own in a big window:

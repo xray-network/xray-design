@@ -38,7 +38,11 @@ import { screenTransition } from "../kit/motion/screen/screen.controller.js";
 // Theme: the wiki's, while inside its frame.
 const framed = (() => { try { return parent !== window && !!parent.document; } catch { return false; } })();
 if (framed) {
-  const sync = () => { document.documentElement.dataset.theme = parent.document.documentElement.classList.contains("dark") ? "dark" : "light"; };
+  const sync = () => {
+    const classes = parent.document.documentElement.classList;
+    document.documentElement.classList.toggle("theme-switching", classes.contains("rp-theme-switching"));
+    document.documentElement.dataset.theme = classes.contains("dark") ? "dark" : "light";
+  };
   sync();
   new MutationObserver(sync).observe(parent.document.documentElement, { attributes: true, attributeFilter: ["class"] });
 }
